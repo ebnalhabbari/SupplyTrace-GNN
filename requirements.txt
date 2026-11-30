@@ -1,0 +1,19 @@
+# Core dependencies for the first practical milestone
+pandas>=2.2,<4.0
+numpy>=1.26,<3.0
+scikit-learn>=1.5,<2.0
+scipy>=1.13,<2.0
+torch>=2.7,<3.0
+packaging>=24.1,<27.0
+xgboost>=2.1,<4.0
+joblib>=1.4,<2.0
+networkx>=3.3,<4.0
+streamlit>=1.39,<2.0
+
+# Security floors for Streamlit runtime dependencies. Keep these explicit so a
+# fresh environment cannot resolve to versions with known 2026 advisories.
+pillow>=13.0,<14.0
+tornado>=6.5.9,<7.0
+
+# The GNN is implemented with native PyTorch scatter/index operations, keeping
+# the project compact and avoiding an additional PyTorch Geometric dependency.

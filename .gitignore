@@ -1,0 +1,63 @@
+
+# ==========================================
+# SupplyTrace-GNN - Git Ignore
+# ==========================================
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/
+*.pem
+*.key
+
+# Original datasets
+/data/raw/
+/data/processed/
+/QUT-DV25_Datasets.zip
+
+# Generated research artifacts
+/artifacts/*
+!/artifacts/.gitkeep
+
+# Private research materials
+/.manuscript_work/
+/Manuscript/
+/Research/
+/Submission/
+/Research.rar
+
+# Internal documentation and presentation
+/SupplyTrace-GNN_C4_Essentials_Arabic.docx
+/SupplyTrace-GNN_Final_Cyber-Neon_Statistics.pptx
+
+# Archives and temporary files
+*.zip
+*.rar
+*.7z
+*.log
+*.tmp
+*.bak
+
+# Local test coverage
+.coverage
+htmlcov/

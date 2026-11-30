@@ -1,0 +1,92 @@
+{
+  "project": {
+    "name": "SupplyTrace-GNN",
+    "random_seed": 42
+  },
+  "data": {
+    "directory": "data/raw/processed",
+    "package_column": "Package_Name",
+    "label_column": "Level",
+    "label_meanings": {
+      "0": "benign",
+      "1": "malicious"
+    },
+    "package_aliases": {
+      "5.35E+15": "5345345345345345"
+    },
+    "csv_files": [
+      "QUT-DV25_Filetop_Traces.csv",
+      "QUT-DV25_Install_Traces.csv",
+      "QUT-DV25_Opensnoop_Traces.csv",
+      "QUT-DV25_Pattern_Traces.csv",
+      "QUT-DV25_SysCall_Traces.csv",
+      "QUT-DV25_TCP_Traces.csv"
+    ]
+  },
+  "output": {
+    "directory": "artifacts",
+    "audit_file": "dataset_audit.json",
+    "prepared_table_file": "prepared_package_features.csv.gz",
+    "split_manifest_file": "split_manifest.csv",
+    "preparation_report_file": "data_preparation_report.json",
+    "baseline_report_file": "baseline_validation_results.json",
+    "baseline_predictions_file": "baseline_validation_predictions.csv",
+    "graph_data_file": "behavior_evidence_graphs.jsonl.gz",
+    "graph_schema_file": "behavior_graph_schema.json",
+    "graph_validation_file": "graph_validation_report.json",
+    "graph_vocabulary_file": "graph_train_vocabulary.json",
+    "graph_tensor_file": "graph_tensor_bundle.npz",
+    "graph_tensor_manifest_file": "graph_tensor_manifest.csv",
+    "graph_tensorization_report_file": "graph_tensorization_report.json",
+    "control_baseline_report_file": "graph_control_validation_results.json",
+    "control_baseline_predictions_file": "graph_control_validation_predictions.csv",
+    "gnn_report_file": "gnn_validation_results.json",
+    "gnn_predictions_file": "gnn_validation_predictions.csv",
+    "gnn_history_file": "gnn_training_history.csv",
+    "gnn_model_file": "gnn_relational_graphsage.pt",
+    "gnn_shuffled_model_file": "gnn_shuffled_edges.pt",
+    "frozen_gnn_model_file": "frozen_gnn_relational_graphsage.pt",
+    "frozen_xgboost_model_file": "frozen_xgboost.joblib",
+    "gnn_calibrator_file": "gnn_platt_calibrator.joblib",
+    "xgboost_calibrator_file": "xgboost_platt_calibrator.joblib",
+    "calibration_report_file": "calibration_and_uncertainty_report.json",
+    "calibration_predictions_file": "calibration_validation_predictions.csv",
+    "model_freeze_manifest_file": "model_freeze_manifest.json"
+  },
+  "experiment": {
+    "test_size": 0.20,
+    "validation_size": 0.10,
+    "primary_metric": "f1",
+    "split_strategy": "stratified_group_split",
+    "group_same_distribution": true,
+    "group_exact_feature_duplicates": true
+  },
+  "graph": {
+    "status": "models_frozen_and_calibrated_test_sealed",
+    "note": "Frozen XGBoost and typed GraphSAGE models use group-safe internal validation partitions. Platt scaling was evaluated and rejected by the independent proper-score acceptance gate, so deployment retains calibration-checked identity probabilities. The final test remains sealed."
+  },
+  "gnn": {
+    "hidden_dimension": 32,
+    "message_passing_layers": 2,
+    "dropout": 0.20,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 20,
+    "early_stopping_patience": 4,
+    "minimum_improvement": 0.0001
+  },
+  "calibration": {
+    "method": "platt_scaling",
+    "validation_partition_folds": 4,
+    "model_selection_folds": [
+      0,
+      1
+    ],
+    "calibration_fit_fold": 2,
+    "calibration_check_fold": 3,
+    "reliability_bin_count": 10,
+    "bootstrap_iterations": 2000,
+    "confidence_level": 0.95
+  }
+}

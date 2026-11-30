@@ -1,0 +1,19 @@
+
+cff-version: 1.2.0
+message: "If you reference this project in your research, please cite it as follows."
+title: "SupplyTrace-GNN: Explainable Malicious Python Package Detection for Software Supply Chain Security"
+type: software
+authors:
+  - given-names: "Abdulrahman M. Q."
+    family-names: "Alhabbari"
+    affiliation: "Karabuk University"
+  - given-names: "Abdalhamid"
+    family-names: "Albeik"
+    affiliation: "Karabuk University"
+keywords:
+  - cybersecurity
+  - software supply chain security
+  - malicious package detection
+  - graph neural networks
+  - explainable AI
+  - machine learning
